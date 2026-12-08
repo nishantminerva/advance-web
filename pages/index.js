@@ -4,10 +4,11 @@ const APP_URL = "https://app.advancetouring.app";
 const SIGN_IN_URL = `${APP_URL}/sign-in`;
 const GET_STARTED_URL = `${APP_URL}/get-started`;
 
-// A store with no URL yet renders its badge as "coming soon". The App Store
-// link uses the id alone, so it survives the listing's rename.
+// A store with no URL yet renders its badge as "coming soon". Both links use
+// the app's id alone, so they survive a listing rename.
 const APP_STORE_URL = "https://apps.apple.com/app/id6774474917";
-const GOOGLE_PLAY_URL = null;
+const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=app.advancetouring";
 
 const STEPS = [
   {
