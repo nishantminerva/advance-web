@@ -27,7 +27,7 @@ export default function Privacy() {
         <h1 className="page-title">Privacy Policy</h1>
         <div className="terms-content">
           <p>
-            <strong>Last updated:</strong> September 2026
+            <strong>Last updated:</strong> December 2026
           </p>
           <p>
             bump (&ldquo;we&rdquo;, &ldquo;us&rdquo;) helps artists, tour managers and touring
@@ -62,10 +62,22 @@ export default function Privacy() {
               <strong>Device information:</strong> a push-notification token for
               each device you sign in on.
             </li>
+            <li>
+              <strong>App usage and diagnostics:</strong> which screens you open
+              and which features you use (for example &ldquo;uploaded a
+              document&rdquo; or &ldquo;approved changes&rdquo;), crash and error
+              reports, and your device model, operating system and app version.
+              Some sessions include a replay of the screen so we can see where
+              people get stuck; every piece of text and every image in it is
+              masked, so nothing you type or read is captured. This is linked to
+              your account so we can fix problems you run into. You can switch it
+              off in <strong>Profile &rarr; Share usage analytics</strong>.
+            </li>
           </ul>
           <p>
             We don&apos;t show ads, we don&apos;t track you across other apps or
-            websites, and we don&apos;t sell your data.
+            websites, and we don&apos;t sell your data. Usage data is never shared
+            with advertisers or used to build profiles outside bump.
           </p>
 
           <h2>How we use it</h2>
@@ -73,7 +85,8 @@ export default function Privacy() {
             Only to run bump: to show your itinerary, share it with the team
             members you&apos;ve invited, send invitations, notifications and
             reminders, and turn forwarded emails and documents into proposed
-            itinerary changes that an admin approves.
+            itinerary changes that an admin approves. We use app usage and
+            diagnostics only to find bugs and improve bump.
           </p>
 
           <h2>Who can see it</h2>
@@ -97,6 +110,11 @@ export default function Privacy() {
             <li><strong>Expo</strong> and <strong>Apple Push Notification service</strong>: push notifications</li>
             <li><strong>Google Maps Platform</strong>: address search and travel times</li>
             <li><strong>Spotify</strong>: artist names and images for search</li>
+            <li>
+              <strong>PostHog</strong> (hosted in the EU): app usage, error
+              reports and masked session replays, so we can see where the app
+              breaks or confuses people
+            </li>
           </ul>
 
           <h2>Retention and deletion</h2>
