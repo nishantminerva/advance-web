@@ -1,6 +1,8 @@
 import Head from "next/head";
 import { useEffect } from "react";
 
+import BackLink from "../components/BackLink";
+
 export default function Terms() {
   useEffect(() => {
     document.body.classList.add("legal-page");
@@ -13,7 +15,7 @@ export default function Terms() {
         <title>Terms of Use — bump</title>
       </Head>
       <div className="content">
-        <a href="/" className="back-btn">← Back</a>
+        <BackLink />
         <h1 className="page-title">Terms of Use</h1>
         <div className="terms-content">
           <p>

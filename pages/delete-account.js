@@ -1,6 +1,8 @@
 import Head from "next/head";
 import { useEffect } from "react";
 
+import BackLink from "../components/BackLink";
+
 export default function DeleteAccount() {
   useEffect(() => {
     document.body.classList.add("legal-page");
@@ -13,7 +15,7 @@ export default function DeleteAccount() {
         <title>Delete Your Account — bump</title>
       </Head>
       <div className="content">
-        <a href="/" className="back-btn">← Back</a>
+        <BackLink />
         <h1 className="page-title">Account &amp; Data Deletion</h1>
         <div className="terms-content">
           <p>

@@ -511,6 +511,79 @@ html:has(.adv-home) body {
   text-align: right;
 }
 
+/* pricing */
+.h-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 48px);
+}
+.h-pricing-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 620px;
+}
+.h-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+.h-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(24px, 2.6vw, 32px);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--e1), var(--hairline);
+}
+.h-plan-name {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.h-plan-who,
+.h-plan-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.h-plan-amount {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.h-plan-per {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+.h-plan-limits {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 15px;
+}
+.h-plan-cta {
+  justify-content: center;
+  margin-top: auto;
+}
+.h-plans-foot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
 /* get the app */
 .h-app {
   flex-direction: column;

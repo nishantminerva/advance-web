@@ -3,6 +3,7 @@ import Head from "next/head";
 const APP_URL = "https://app.advancetouring.app";
 const SIGN_IN_URL = `${APP_URL}/sign-in`;
 const GET_STARTED_URL = `${APP_URL}/get-started`;
+const PLAN_URL = `${APP_URL}/plan`;
 
 // A store with no URL yet renders its badge as "coming soon". Both links use
 // the app's id alone, so they survive a listing rename.
@@ -55,6 +56,39 @@ const CHECKLIST = [
   { icon: "coffee", t: "Hospitality", d: "Rider requests" },
   { icon: "list-checks", t: "Guest list", d: "Requested, approved, sent" },
   { icon: "receipt-text", t: "Settlement", d: "Admins only" },
+];
+
+// Keep in step with the Stripe prices (scripts/stripe-setup.mjs in the app repo)
+// and the limits (src/features/Billing/tiers.ts). The app reads live amounts
+// from Stripe; this page is static.
+const PLANS = [
+  {
+    name: "Indie",
+    who: "Solo artists, small bands and self-managed acts",
+    month: "US$70",
+    year: "US$729",
+    limits: ["Up to 3 artists", "You and up to 3 editors", "Up to 50 personnel per tour*"],
+  },
+  {
+    name: "Manager",
+    who: "Tour managers and management companies",
+    month: "US$149",
+    year: "US$1,549",
+    limits: ["Up to 10 artists", "You and up to 10 editors", "Up to 50 personnel per tour*"],
+  },
+  {
+    name: "Agency",
+    who: "Large agencies and management companies",
+    month: "US$449",
+    year: "US$4,669",
+    limits: ["Unlimited artists", "Unlimited editors", "Unlimited personnel per tour"],
+  },
+];
+
+const EVERY_PLAN = [
+  { t: "Viewers", d: "Unlimited, always free" },
+  { t: "Features", d: "All of them" },
+  { t: "Phone app and web", d: "One login" },
 ];
 
 // App screens are captured from the design at 2x, in a light and a dark cut;
@@ -143,6 +177,7 @@ export default function Home() {
               <a href="#how">How it works</a>
               <a href="#inbox">Inbox</a>
               <a href="#advancing">Advancing</a>
+              <a href="#pricing">Pricing</a>
               <a href="#app">Get the app</a>
             </nav>
             <span className="h-header-actions">
@@ -280,6 +315,64 @@ export default function Home() {
                 alt="An artist's show spec in bump: backline, production and rider items with their status."
                 className="h-wide-shot"
               />
+            </div>
+          </section>
+
+          <section id="pricing" className="h-section">
+            <div className="h-wrap h-pricing">
+              <div className="h-pricing-copy">
+                <span className="h-eyebrow">Pricing</span>
+                <h2 className="h-h2 h-h2-sm">Pay for who edits. Everyone else is free.</h2>
+                <p className="h-lede">
+                  One person holds the plan for their artists. The band, crew
+                  and agents who only need to see the tour never pay.
+                </p>
+              </div>
+              <div className="h-plans">
+                {PLANS.map((p) => (
+                  <div key={p.name} className="h-plan">
+                    <div>
+                      <h3 className="h-plan-name">{p.name}</h3>
+                      <p className="h-plan-who">{p.who}</p>
+                    </div>
+                    <div>
+                      <p className="h-plan-amount">
+                        {p.month}
+                        <span className="h-plan-per"> a month</span>
+                      </p>
+                      <p className="h-plan-who">or {p.year} a year</p>
+                    </div>
+                    <ul className="h-plan-limits">
+                      {p.limits.map((l) => (
+                        <li key={l}>{l}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href={PLAN_URL}
+                      className="h-btn h-btn-lime h-btn-lg h-plan-cta"
+                      aria-label={`Start 7 days free with ${p.name}`}
+                    >
+                      Start 7 days free
+                    </a>
+                  </div>
+                ))}
+              </div>
+              <div className="h-plans-foot">
+                <div className="h-checklist">
+                  {EVERY_PLAN.map((c) => (
+                    <div key={c.t} className="h-check">
+                      <span className="h-check-t">{c.t}</span>
+                      <span className="h-check-d">{c.d}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="h-plan-note">
+                  You add a card to start, and pay nothing if you cancel within
+                  7 days. Paying yearly saves about 13%. Prices are in US
+                  dollars with tax included. An editor is anyone you let change
+                  things. *A fair-use guide: nobody is blocked at 50.
+                </p>
+              </div>
             </div>
           </section>
 

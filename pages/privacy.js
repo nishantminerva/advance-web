@@ -1,6 +1,8 @@
 import Head from "next/head";
 import { useEffect } from "react";
 
+import BackLink from "../components/BackLink";
+
 const SUPPORT_EMAIL = "support@advancetouring.app";
 // Add the registered postal address beside OPERATOR once the client supplies it.
 const OPERATOR = "bump";
@@ -23,7 +25,7 @@ export default function Privacy() {
         <title>Privacy Policy — bump</title>
       </Head>
       <div className="content">
-        <a href="/" className="back-btn">← Back</a>
+        <BackLink />
         <h1 className="page-title">Privacy Policy</h1>
         <div className="terms-content">
           <p>

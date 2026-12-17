@@ -1,6 +1,8 @@
 import Head from "next/head";
 import { useEffect } from "react";
 
+import BackLink from "../components/BackLink";
+
 const SUPPORT_EMAIL = "support@advancetouring.app";
 
 export default function Support() {
@@ -15,7 +17,7 @@ export default function Support() {
         <title>Support — bump</title>
       </Head>
       <div className="content">
-        <a href="/" className="back-btn">← Back</a>
+        <BackLink />
         <h1 className="page-title">Support</h1>
         <div className="terms-content">
           <p>
