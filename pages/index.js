@@ -348,7 +348,7 @@ export default function Home() {
                       ))}
                     </ul>
                     <a
-                      href={PLAN_URL}
+                      href={`${PLAN_URL}?plan=${p.name.toLowerCase()}`}
                       className="h-btn h-btn-lime h-btn-lg h-plan-cta"
                       aria-label={`Start 7 days free with ${p.name}`}
                     >
